@@ -6,7 +6,7 @@
 * Tokens can be sent via email or SMS, and used for authentication instead of traditional username/password
 * Participant tokens should expire after a set period or once the questionnaire is submitted or when the survey end date is reached
 
-## Interview Admin
+## Interviews Admin/Super-validator
 * Admins require the highest level of access and permissions
 * Implement a secure login process with strong password requirements and two-factor authentication (2FA)
 * Use role-based access control (RBAC) to define and manage admin permissions
