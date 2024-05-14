@@ -35,3 +35,40 @@
 * Define interviewer roles and permissions using RBAC
 * Assign interviewers to specific interviews or respondents
 * Log and audit all interviewer actions, including starting, modifying, and submitting interviews
+
+## Login methods
+
+### Email-based login
+* When a respondent provides their email, check if the email already exists in the database
+* If the email is not found:
+> * Generate a unique, secure token associated with the respondent's email and questionnaire
+> * Create a new respondent account in the database, associating it with their email and the generated token
+> * Start a new session for the respondent using
+> * Redirect the respondent directly to their questionnaire page
+* If the email is found:
+> * Generate a unique, secure token associated with the respondent's email and questionnaire
+> * Update the respondent's account in the database with the new token
+> * Send the token to the respondent's email as a secure link
+> * When the respondent clicks the link, validate the token and start a new session
+* If the respondent returns later or uses a different device, they can re-enter their email to receive a new secure link
+
+### OAuth login
+* Use OAuth support to implement login via Google, Facebook, Apple, or other providers
+* Configure the necessary OAuth settings (client ID, client secret, redirect URLs) for each provider
+* When a respondent initiates an OAuth login, redirect them to the provider's login page
+* Upon successful authentication, retrieve the respondent's OAuth token and profile information
+* Create or update the respondent's account in the database, associating it with their OAuth identity
+* Start a new session for the respondent
+
+### Anonymous login
+* When a respondent chooses to log in anonymously, generate a unique, temporary session token
+* Store the session token securely, with a limited expiration time
+* Associate the session token with the respondent's questionnaire ID in the database
+* If the respondent's session ends or they navigate away, their progress will be lost and they will need to start a new anonymous session
+
+### Secure link/token login
+* When a respondent's email is included in a survey invitation or reminder, generate a unique, secure token associated with their email and questionnaire
+* Store the token securely in the database, along with the respondent's email and questionnaire ID
+* Include the secure token in the email sent to the respondent as a clickable link
+* When the respondent clicks the link, validate the token and start a new session
+* If the respondent returns later or uses a different device, they can re-use the same secure link to continue their session
