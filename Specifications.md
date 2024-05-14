@@ -1,12 +1,14 @@
 # Users
 
-## Participant (respondent)
+## Participant
+Respondent
 * Participants should have limited access to only their assigned questionnaire
 * We can generate unique, time-limited access tokens for each participant
 * Tokens can be sent via email or SMS, and used for authentication instead of traditional username/password
 * Participant tokens should expire after a set period or once the questionnaire is submitted or when the survey end date is reached
 
-## Interviews Admin/Super-validator
+## Interviews Admin (super-validator)
+Super-validator who can monitor interviews, get interview stats, validate interviews, 
 * Admins require the highest level of access and permissions
 * Implement a secure login process with strong password requirements and two-factor authentication (2FA)
 * Use role-based access control (RBAC) to define and manage admin permissions
@@ -14,6 +16,7 @@
 * Consider implementing IP whitelisting or VPN requirements for admin access
 
 ## Systems Admin
+Administrator for the databases, error management, bug monitoring, etc.
 * Admins require the highest level of access and permissions
 * Implement a secure login process with strong password requirements and two-factor authentication (2FA)
 * Use role-based access control (RBAC) to define and manage admin permissions
@@ -28,6 +31,7 @@
 * Implement auditing and change tracking for all validator actions on interviews
 
 ## Interviewer
+Third-party person who helps respondents start their interview on the phone, by chat or using videoconference. They may start an interview from scratch and complete them without the respodnent having to log in, or they can help the respondent log in after entering some information. They may also be able to get into an existing interview to help the respondent fill out next sections or they may complete the interview after the respondent completed previous sections.
 * Interviewers require access to start new interviews or modify existing ones on behalf of respondents
 * Implement a secure login process with password complexity and 2FA
 * Define interviewer roles and permissions using RBAC
